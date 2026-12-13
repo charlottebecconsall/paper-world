@@ -27,9 +27,9 @@ texture = ExtResource("1_5rqkg")
 
 [node name="ScorchedBooks" type="Label" parent="." unique_id=2008542299]
 layout_mode = 0
-offset_left = 622.9999
+offset_left = 614.9997
 offset_top = 169.99994
-offset_right = 855.9999
+offset_right = 847.9997
 offset_bottom = 203.66963
 rotation = -0.12217305
 size_flags_horizontal = 4
@@ -40,10 +40,10 @@ text = "Books Scorched:"
 
 [node name="CollectedBooks" type="Label" parent="." unique_id=822385658]
 layout_mode = 0
-offset_left = 619.0
-offset_top = 142.0
-offset_right = 852.0
-offset_bottom = 175.6697
+offset_left = 611.0
+offset_top = 141.99998
+offset_right = 844.0
+offset_bottom = 175.66968
 rotation = -0.12217305
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.26666668, 0.2509804, 0.21960784, 1)
@@ -53,9 +53,9 @@ text = "Books Collected:"
 
 [node name="Score" type="Label" parent="." unique_id=970516726]
 layout_mode = 0
-offset_left = 627.99994
-offset_top = 201.99997
-offset_right = 886.5624
+offset_left = 617.99994
+offset_top = 202.0
+offset_right = 876.5624
 offset_bottom = 321.37665
 rotation = -0.12217305
 size_flags_horizontal = 4

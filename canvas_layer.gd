@@ -12,5 +12,5 @@ func _process(delta: float) -> void:
 	if remaining_time > 0:
 		$TimerLabel.text = " Time Remaining: " + str(int(ceil(remaining_time)))
 	else:
-		$TimerLabel.text = "Get that last book!"
+		$TimerLabel.text = " Get that last book!"
 	$BooksLabel.text = " Books Collected: " + str($"..".collected_book_count)
