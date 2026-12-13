@@ -48,6 +48,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3ota0"]
+radius = 15.0
 
 [node name="CollectableBook" type="Node2D" unique_id=663007496]
 script = ExtResource("1_c17k3")
@@ -140,5 +141,10 @@ shape = SubResource("CircleShape2D_3ota0")
 
 [node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=2055419757]
 texture = ExtResource("2_a60us")
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="Area2D" unique_id=1834650866]
+shape = SubResource("CircleShape2D_3ota0")
+target_position = Vector2(0, 0)
+collide_with_areas = true
 
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
