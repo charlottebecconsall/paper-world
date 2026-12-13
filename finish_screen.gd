@@ -71,7 +71,7 @@ func _ready() -> void:
 	var level_difference = abs(collected_level - scorched_level)
 	var review_connecter = ""
 	
-	var score = str(int(1/8 * (collected_level + scorched_level - 2)))
+	var score = str(int(5/4 * (collected_level + scorched_level - 2)))
 	
 	if level_difference >= 2:
 		review_connecter = " but "
