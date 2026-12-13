@@ -41,5 +41,7 @@ func add_player():
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	await get_tree().physics_frame
+	await get_tree().physics_frame
 	set_new_book()
 	add_player()

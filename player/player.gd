@@ -72,7 +72,7 @@ func _process(delta: float) -> void:
 		
 	if velocity.length() > 0:
 		velocity = velocity.normalized() * speed * dash	
-		
+	
 	position += velocity * delta
 	position = position.clamp(Vector2.ZERO, screen_size)
 
