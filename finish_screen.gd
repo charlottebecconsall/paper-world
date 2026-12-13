@@ -3,12 +3,10 @@ extends Control
 const scorched_level_one = 0
 const scorched_level_two = 2
 const scorched_level_three = 7
-const scorched_level_four = 10
 
 const collected_level_one = 25
 const collected_level_two = 20
 const collected_level_three = 15
-const collected_level_four = 10
 
 var scorched_level
 var collected_level
@@ -23,8 +21,18 @@ func _ready() -> void:
 	elif books_scorched <= scorched_level_two:
 		scorched_level = 2
 	elif books_scorched <= scorched_level_three:
-		scorched_level = 5
+		scorched_level = 3
+	else:
+		scorched_level = 4
 	
+	if books_collected >= collected_level_one:
+		collected_level = 1
+	elif books_collected >= collected_level_two:
+		collected_level = 2
+	elif books_collected >= collected_level_three:
+		collected_level = 3
+	else:
+		collected_level = 4
 	#determine score
 	
 	
