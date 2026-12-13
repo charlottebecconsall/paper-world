@@ -27,11 +27,11 @@ texture = ExtResource("1_5rqkg")
 
 [node name="ScorcedBooks" type="Label" parent="." unique_id=2008542299]
 layout_mode = 0
-offset_left = 628.0
+offset_left = 622.9999
 offset_top = 169.99994
-offset_right = 861.0
+offset_right = 855.9999
 offset_bottom = 203.66963
-rotation = -0.10297442
+rotation = -0.12217305
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.26666668, 0.2509804, 0.21960784, 1)
 theme_override_font_sizes/font_size = 23
@@ -40,11 +40,11 @@ text = "Books Scorched:"
 
 [node name="CollectedBooks" type="Label" parent="." unique_id=822385658]
 layout_mode = 0
-offset_left = 628.0
-offset_top = 141.99997
-offset_right = 861.0
-offset_bottom = 175.66966
-rotation = -0.10297442
+offset_left = 619.0
+offset_top = 142.0
+offset_right = 852.0
+offset_bottom = 175.6697
+rotation = -0.12217305
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.26666668, 0.2509804, 0.21960784, 1)
 theme_override_font_sizes/font_size = 23
@@ -55,14 +55,15 @@ text = "Books Collected:"
 layout_mode = 0
 offset_left = 627.99994
 offset_top = 201.99997
-offset_right = 860.99994
-offset_bottom = 235.66968
-rotation = -0.10297442
+offset_right = 886.5624
+offset_bottom = 321.37665
+rotation = -0.12217305
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.26666668, 0.2509804, 0.21960784, 1)
 theme_override_font_sizes/font_size = 23
 theme_override_styles/normal = SubResource("StyleBoxFlat_jf71t")
 text = "Performance review:"
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="." unique_id=74123783]
 layout_mode = 0
