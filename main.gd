@@ -27,12 +27,11 @@ func set_new_book():
 
 func collect_book():
 	collected_book_count += 1
-	set_new_book()
+	if collected_book_count < target_book_count:
+		set_new_book()
+	else:
+		get_tree().change_scene_to_packed(load("res://finish_screen.tscn"))
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	set_new_book()
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
