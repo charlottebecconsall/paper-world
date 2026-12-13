@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bdtou8gnrll0s"]
+
+[ext_resource type="AudioStream" uid="uid://dljvrtcllch1l" path="res://Library Music.mp3" id="1_3h6ak"]
+[ext_resource type="Script" uid="uid://dke4ctkqe10e0" path="res://music.gd" id="1_5vxup"]
+
+[node name="Music" type="Node2D" unique_id=804035719]
+script = ExtResource("1_5vxup")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1570286376]
+stream = ExtResource("1_3h6ak")
+parameters/looping = true

@@ -15,6 +15,10 @@ run/main_scene="uid://bqy5o1475rol5"
 config/features=PackedStringArray("4.7")
 config/icon="uid://cop8ar3fk0sqe"
 
+[autoload]
+
+Music="*uid://bdtou8gnrll0s"
+
 [display]
 
 window/stretch/mode="canvas_items"
