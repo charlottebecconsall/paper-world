@@ -3,6 +3,10 @@ extends Area2D
 
 @export var speed = 175
 @export var dash_modifier = 3.5
+
+@export var char_scene: PackedScene
+
+
 var screen_size
 var last_button_pushed
 var last_button_pressed_time
@@ -76,7 +80,7 @@ func _process(delta: float) -> void:
 	position += velocity * delta
 	position = position.clamp(Vector2.ZERO, screen_size)
 
-func burn_a_book(body, tile_coords, source_id, atlas_coords):
+func burn_a_book(body : TileMapLayer, tile_coords, source_id, atlas_coords):
 	if atlas_coords == Vector2i(0,0):
 		body.set_cell(tile_coords, source_id, Vector2i(0, 1))
 	elif atlas_coords == Vector2i(1,0):
@@ -85,6 +89,10 @@ func burn_a_book(body, tile_coords, source_id, atlas_coords):
 		body.set_cell(tile_coords, source_id, Vector2i(2, 1))
 	elif atlas_coords == Vector2i(3,0):
 		body.set_cell(tile_coords, source_id, Vector2i(3, 1))
+	
+	var char_mark = char_scene.instantiate()
+	char_mark.position = body.map_to_local(tile_coords)
+	body.add_child(char_mark)
 
 func _on_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
 	if body is TileMapLayer:

@@ -67,6 +67,7 @@ bg_color = Color(0, 0, 0, 0.46666667)
 
 [node name="Main" type="Node2D" unique_id=419901009]
 script = ExtResource("1_ig7tw")
+target_book_count = 20
 book = ExtResource("2_1bvp3")
 
 [node name="LibraryBoundaries" type="Area2D" parent="." unique_id=1843327113]

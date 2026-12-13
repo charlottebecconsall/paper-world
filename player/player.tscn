@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://njvt8828e5gb" path="res://player/Spritesheet.png" id="1_oul6g"]
 [ext_resource type="Script" uid="uid://lgurlkl3ivnr" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="PackedScene" uid="uid://cov4qlvyt4r02" path="res://library/char.tscn" id="2_g1dw6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rkbax"]
 atlas = ExtResource("1_oul6g")
@@ -72,6 +73,7 @@ radius = 20.0
 
 [node name="Player" type="Area2D" unique_id=449655277]
 script = ExtResource("1_rkbax")
+char_scene = ExtResource("2_g1dw6")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1844102921]
 sprite_frames = SubResource("SpriteFrames_78n34")
