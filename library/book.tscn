@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://cnd8fiikjx16g"]
+
+[ext_resource type="Texture2D" uid="uid://bpyk1k7dasqn1" path="res://library/book.png" id="1_sn7nv"]
+
+[sub_resource type="Gradient" id="Gradient_m6p0l"]
+offsets = PackedFloat32Array(0, 0.42682928, 0.76829267, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 0.35987705, 0.35987705, 1, 1, 0.12804878, 0.12804878, 1, 1, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_s16br"]
+gradient = SubResource("Gradient_m6p0l")
+
+[sub_resource type="Animation" id="Animation_wcjyp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ky2yc"]
+resource_name = "spin"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.5235987755982988]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lkt6k"]
+_data = {
+&"RESET": SubResource("Animation_wcjyp"),
+&"spin": SubResource("Animation_ky2yc")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s16br"]
+radius = 20.024984
+
+[node name="Book" type="Area2D" unique_id=369555515]
+
+[node name="Beams" type="Node2D" parent="." unique_id=817772166]
+modulate = Color(1, 1, 1, 0.1882353)
+
+[node name="Beam1" type="Polygon2D" parent="Beams" unique_id=1414016658]
+texture = SubResource("GradientTexture1D_s16br")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam2" type="Polygon2D" parent="Beams" unique_id=1862924044]
+rotation = 2.0943952
+texture = SubResource("GradientTexture1D_s16br")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam6" type="Polygon2D" parent="Beams" unique_id=761008743]
+rotation = 2.6179938
+texture = SubResource("GradientTexture1D_s16br")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam7" type="Polygon2D" parent="Beams" unique_id=1866648834]
+rotation = -3.1415925
+texture = SubResource("GradientTexture1D_s16br")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam8" type="Polygon2D" parent="Beams" unique_id=141424043]
+rotation = -2.6179936
+scale = Vector2(0.99999994, 0.99999994)
+texture = SubResource("GradientTexture1D_s16br")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam9" type="Polygon2D" parent="Beams" unique_id=1201817667]
+rotation = -2.094395
+texture = SubResource("GradientTexture1D_s16br")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam10" type="Polygon2D" parent="Beams" unique_id=851084145]
+rotation = -1.5707964
+texture = SubResource("GradientTexture1D_s16br")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam11" type="Polygon2D" parent="Beams" unique_id=1302201546]
+rotation = -1.0471977
+texture = SubResource("GradientTexture1D_s16br")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam12" type="Polygon2D" parent="Beams" unique_id=66580857]
+rotation = -0.5235985
+texture = SubResource("GradientTexture1D_s16br")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam3" type="Polygon2D" parent="Beams" unique_id=669147294]
+rotation = 1.5707964
+texture = SubResource("GradientTexture1D_s16br")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam4" type="Polygon2D" parent="Beams" unique_id=1336951304]
+rotation = 1.0471976
+texture = SubResource("GradientTexture1D_s16br")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam5" type="Polygon2D" parent="Beams" unique_id=706677435]
+rotation = 0.5235988
+texture = SubResource("GradientTexture1D_s16br")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Beams" unique_id=745971662]
+libraries/ = SubResource("AnimationLibrary_lkt6k")
+autoplay = &"spin"
+
+[node name="Book" type="Sprite2D" parent="." unique_id=749395675]
+position = Vector2(-6, 5)
+texture = ExtResource("1_sn7nv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1352933356]
+position = Vector2(-5, 8)
+shape = SubResource("CircleShape2D_s16br")
