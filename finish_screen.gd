@@ -5,7 +5,7 @@ const scorched_level_two = 3
 const scorched_level_three = 10
 const scorched_level_four = 18
 
-const collected_level_one = 23
+const collected_level_one = 21
 const collected_level_two = 18
 const collected_level_three = 15
 const collected_level_four = 10
@@ -80,6 +80,8 @@ func _ready() -> void:
 		
 	var performance_review = performance_review_collected + review_connecter + performance_review_scorched + " " + score + "/10"
 	
+	$CollectedBooks.text = "Books Collected: " + str(books_collected) + " (" + str(collected_level) + "/5)"
+	$ScorchedBooks.text = "Books Scorched: " + str(books_scorched) + " (" + str(scorched_level) + "/5)"
 	$Score.text = performance_review
 
 
