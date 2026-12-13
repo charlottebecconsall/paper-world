@@ -71,16 +71,16 @@ func _ready() -> void:
 	var level_difference = abs(collected_level - scorched_level)
 	var review_connecter = ""
 	
+	var score = str(collected_level)
+	
 	if level_difference >= 2:
 		review_connecter = " but "
 	else:
 		review_connecter = " and "
 		
-	var score = str(collected_level)
-		
-	var preformance_review = performance_review_collected + review_connecter + performance_review_scorched + score + "/10"
+	var performance_review = performance_review_collected + review_connecter + performance_review_scorched + score + "/10"
 	
-	$Score.text = preformance_review
+	$Score.text = performance_review
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
