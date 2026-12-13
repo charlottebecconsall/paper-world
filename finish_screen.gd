@@ -4,7 +4,7 @@ const scorched_level_one = 0
 const scorched_level_two = 3
 const scorched_level_three = 10
 const scorched_level_four = 15
-const scorched_level_five = 20
+const scorched_level_five = 25
 
 const collected_level_one = 21
 const collected_level_two = 18
