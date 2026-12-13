@@ -1,16 +1,22 @@
 [gd_scene format=3 uid="uid://2xmn4fgy0py"]
 
 [ext_resource type="Texture2D" uid="uid://bp0hrbkqyohu7" path="res://library/shelf.png" id="1_3ota0"]
+[ext_resource type="Script" uid="uid://25tiaowsn28k" path="res://collectable_book.gd" id="1_c17k3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5xaec"]
+size = Vector2(41, 42.333336)
 
 [node name="CollectableBook" type="Node2D" unique_id=663007496]
+script = ExtResource("1_c17k3")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=437693464]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1341530975]
+position = Vector2(0.50000095, 0.4999981)
 scale = Vector2(3, 3)
 shape = SubResource("RectangleShape2D_5xaec")
 
 [node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=2055419757]
 texture = ExtResource("1_3ota0")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
