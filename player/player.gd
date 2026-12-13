@@ -78,3 +78,7 @@ func _process(delta: float) -> void:
 	position = position.clamp(Vector2.ZERO, screen_size)
 	
 	pass
+
+
+func _on_area_entered(area: Area2D) -> void:
+	print(area)
