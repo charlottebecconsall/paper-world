@@ -2,6 +2,12 @@ extends Area2D
 
 @export var speed = 400
 var screen_size
+var last_button_pushed
+var last_button_pressed_time
+const RIGHT_DIR = 1
+const LEFT_DIR = 2
+const DOWN_DIR = 3
+const UP_DIR = 4
 
 
 # Called when the node enters the scene tree for the first time.
@@ -17,6 +23,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_pressed("move_right"):
 		velocity.x += 1
 		$AnimatedSprite2D.flip_h = false
+		last_button_pushed = 1
 	if Input.is_action_pressed("move_left"):
 		velocity.x -= 1
 		$AnimatedSprite2D.flip_h = true
