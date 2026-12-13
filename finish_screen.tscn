@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://22qwgbtxcywl"]
 
+[ext_resource type="Script" uid="uid://3yxr5d3n24js" path="res://finish_screen.gd" id="1_1hva1"]
 [ext_resource type="Texture2D" uid="uid://dqyejc3qi57nq" path="res://menu/EndScreen.png" id="1_5rqkg"]
 [ext_resource type="Script" uid="uid://dhrgnma2pelci" path="res://button.gd" id="2_jf71t"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jf71t"]
+bg_color = Color(0.8156863, 0.7607843, 0.6666667, 1)
 
 [node name="FinishScreen" type="Control" unique_id=1227868302]
 layout_mode = 3
@@ -10,6 +14,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_1hva1")
 
 [node name="EndScreen" type="TextureRect" parent="." unique_id=726997986]
 layout_mode = 1
@@ -20,12 +25,44 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_5rqkg")
 
-[node name="Label" type="Label" parent="." unique_id=2008542299]
+[node name="ScorcedBooks" type="Label" parent="." unique_id=2008542299]
 layout_mode = 0
-offset_right = 484.0
-offset_bottom = 23.0
+offset_left = 628.0
+offset_top = 169.99994
+offset_right = 861.0
+offset_bottom = 203.66963
+rotation = -0.10297442
 size_flags_horizontal = 4
-text = "Congrats on picking up all the books! You're done for the day :)"
+theme_override_colors/font_color = Color(0.26666668, 0.2509804, 0.21960784, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_jf71t")
+text = "Books Scorched:"
+
+[node name="CollectedBooks" type="Label" parent="." unique_id=822385658]
+layout_mode = 0
+offset_left = 628.0
+offset_top = 141.99997
+offset_right = 861.0
+offset_bottom = 175.66966
+rotation = -0.10297442
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.26666668, 0.2509804, 0.21960784, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_jf71t")
+text = "Books Collected:"
+
+[node name="Score" type="Label" parent="." unique_id=970516726]
+layout_mode = 0
+offset_left = 627.99994
+offset_top = 201.99997
+offset_right = 860.99994
+offset_bottom = 235.66968
+rotation = -0.10297442
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.26666668, 0.2509804, 0.21960784, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_jf71t")
+text = "Performance review:"
 
 [node name="Button" type="Button" parent="." unique_id=74123783]
 layout_mode = 0
