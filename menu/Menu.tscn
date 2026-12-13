@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://bontwxgnyl5tb" path="res://menu/title.png" id="1_su865"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sqr2c"]
+bg_color = Color(0, 0, 0, 0.4392157)
+
 [sub_resource type="GDScript" id="GDScript_jf71t"]
 script/source = "extends Button
 
@@ -25,6 +28,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_su865")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Title" unique_id=2112632708]
+layout_mode = 0
+offset_left = 309.0
+offset_top = 557.0
+offset_right = 1135.0
+offset_bottom = 631.0
+theme_override_font_sizes/normal_font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_sqr2c")
+text = " WASD or Arrow Keys to move, double tap to dash
+ Try to collect the books quickly while damaging as few books as possible!"
 
 [node name="Button" type="Button" parent="." unique_id=1804112047]
 layout_mode = 0
