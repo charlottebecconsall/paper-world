@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bqy5o1475rol5"]
+
+[ext_resource type="Texture2D" uid="uid://bontwxgnyl5tb" path="res://menu/title.png" id="1_su865"]
+
+[sub_resource type="GDScript" id="GDScript_jf71t"]
+script/source = "extends Button
+
+func _pressed() -> void:
+	get_tree().change_scene_to_file(\"res://main.tscn\")
+"
+
+[node name="Menu" type="Control" unique_id=443830167]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="TextureRect" parent="." unique_id=691146093]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_su865")
+
+[node name="Button" type="Button" parent="." unique_id=1804112047]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 256.0
+offset_right = 415.0
+offset_bottom = 343.0
+theme_override_font_sizes/font_size = 44
+text = "Start"
+script = SubResource("GDScript_jf71t")

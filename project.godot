@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="PaperWorld"
-run/main_scene="uid://byaulx85ovl7x"
+run/main_scene="uid://bqy5o1475rol5"
 config/features=PackedStringArray("4.7")
 config/icon="res://icon.svg"
+
+[display]
+
+window/stretch/mode="canvas_items"
 
 [editor_plugins]
 
