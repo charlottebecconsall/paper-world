@@ -20,17 +20,22 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	var velocity = Vector2.ZERO #the player's movement vector
+	var dash = 1
+	
 	if Input.is_action_pressed("move_right"):
 		velocity.x += 1
 		$AnimatedSprite2D.flip_h = false
-		last_button_pushed = 1
+		last_button_pushed = RIGHT_DIR
 	if Input.is_action_pressed("move_left"):
 		velocity.x -= 1
 		$AnimatedSprite2D.flip_h = true
+		last_button_pushed = LEFT_DIR
 	if Input.is_action_pressed("move_down"):
 		velocity.y += 1
+		last_button_pushed = DOWN_DIR
 	if Input.is_action_pressed("move_up"):
 		velocity.y -= 1
+		last_button_pushed = UP_DIR
 		
 		
 	if velocity.length() > 0:
