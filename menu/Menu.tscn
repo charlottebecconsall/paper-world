@@ -2,6 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://bontwxgnyl5tb" path="res://menu/title.png" id="1_su865"]
 
+[sub_resource type="GDScript" id="GDScript_jf71t"]
+script/source = "extends Button
+
+func _pressed() -> void:
+	get_tree().change_scene_to_file(\"res://main.tscn\")
+"
+
 [node name="Menu" type="Control" unique_id=443830167]
 layout_mode = 3
 anchors_preset = 15
@@ -27,3 +34,4 @@ offset_right = 415.0
 offset_bottom = 343.0
 theme_override_font_sizes/font_size = 44
 text = "Start"
+script = SubResource("GDScript_jf71t")
