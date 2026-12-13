@@ -25,7 +25,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_5rqkg")
 
-[node name="ScorcedBooks" type="Label" parent="." unique_id=2008542299]
+[node name="ScorchedBooks" type="Label" parent="." unique_id=2008542299]
 layout_mode = 0
 offset_left = 622.9999
 offset_top = 169.99994
