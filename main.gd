@@ -27,10 +27,11 @@ func set_new_book():
 
 func collect_book():
 	collected_book_count += 1
-	if collected_book_count < target_book_count:
-		set_new_book()
-	else:
+	if $Timer.is_stopped():
 		get_tree().change_scene_to_packed(load("res://finish_screen.tscn"))
+	else:
+		set_new_book()
+		
 
 func add_player():
 	var player = load("res://player/player.tscn")

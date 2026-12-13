@@ -1,8 +1,8 @@
 class_name Player
 extends Area2D
 
-@export var speed = 400
-@export var dash_modifier = 3
+@export var speed = 175
+@export var dash_modifier = 3.5
 var screen_size
 var last_button_pushed
 var last_button_pressed_time
