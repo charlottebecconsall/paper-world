@@ -11,18 +11,19 @@ func get_random_position():
 	return position
 
 func set_new_book():
-	var book_scene = book.instantiate()
-	book_scene.position = get_random_position()
-	add_child(book_scene)
+	var book_to_collect : Book = book.instantiate()
+	book_to_collect.position = get_random_position()
+	book_to_collect.scale = Vector2(0.5, 0.5)
+	book_to_collect.book_collected.connect(collect_book)
+	add_child(book_to_collect)
 
-func collect_book(book):
-	book.queue_free()
+func collect_book():
 	collected_book_count += 1
+	set_new_book()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	set_new_book()
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
