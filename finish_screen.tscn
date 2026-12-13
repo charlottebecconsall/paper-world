@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://22qwgbtxcywl"]
 
 [ext_resource type="Texture2D" uid="uid://dqyejc3qi57nq" path="res://menu/EndScreen.png" id="1_5rqkg"]
+[ext_resource type="Script" uid="uid://dhrgnma2pelci" path="res://button.gd" id="2_jf71t"]
 
 [node name="FinishScreen" type="Control" unique_id=1227868302]
 layout_mode = 3
@@ -25,3 +26,12 @@ offset_right = 484.0
 offset_bottom = 23.0
 size_flags_horizontal = 4
 text = "Congrats on picking up all the books! You're done for the day :)"
+
+[node name="Button" type="Button" parent="." unique_id=74123783]
+layout_mode = 0
+offset_left = 407.0
+offset_top = 566.0
+offset_right = 785.0
+offset_bottom = 628.0
+text = "Restart Game"
+script = ExtResource("2_jf71t")

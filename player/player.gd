@@ -1,8 +1,8 @@
 class_name Player
 extends Area2D
 
-@export var speed = 400
-@export var dash_modifier = 3
+@export var speed = 175
+@export var dash_modifier = 3.5
 var screen_size
 var last_button_pushed
 var last_button_pressed_time
@@ -72,18 +72,11 @@ func _process(delta: float) -> void:
 		
 	if velocity.length() > 0:
 		velocity = velocity.normalized() * speed * dash	
-		
+	
 	position += velocity * delta
 	position = position.clamp(Vector2.ZERO, screen_size)
 
-func burn_a_book(body, body_rid):
-	var tile_coords = body.get_coords_for_body_rid(body_rid)
-	var source_id = body.get_cell_source_id(tile_coords)
-	var atlas_coords = body.get_cell_atlas_coords(tile_coords)
-	print("RID: ", body_rid)
-	print("Tile coordinates: ", tile_coords)
-	print("Source ID: ", source_id)
-	print("Atlas coordinates: ", atlas_coords)
+func burn_a_book(body, tile_coords, source_id, atlas_coords):
 	if atlas_coords == Vector2i(0,0):
 		body.set_cell(tile_coords, source_id, Vector2i(0, 1))
 	elif atlas_coords == Vector2i(1,0):
@@ -95,5 +88,9 @@ func burn_a_book(body, body_rid):
 
 func _on_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
 	if body is TileMapLayer:
-		burn_a_book(body, body_rid)
-		burned_tiles += 1
+		var tile_coords = body.get_coords_for_body_rid(body_rid)
+		var source_id = body.get_cell_source_id(tile_coords)
+		var atlas_coords = body.get_cell_atlas_coords(tile_coords)
+		if atlas_coords[1] == 0:
+			burn_a_book(body, tile_coords, source_id, atlas_coords)
+			burned_tiles += 1
