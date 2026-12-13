@@ -1,22 +1,144 @@
 [gd_scene format=3 uid="uid://2xmn4fgy0py"]
 
-[ext_resource type="Texture2D" uid="uid://bp0hrbkqyohu7" path="res://library/shelf.png" id="1_3ota0"]
 [ext_resource type="Script" uid="uid://25tiaowsn28k" path="res://collectable_book.gd" id="1_c17k3"]
+[ext_resource type="Texture2D" uid="uid://bpyk1k7dasqn1" path="res://library/book.png" id="2_a60us"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5xaec"]
-size = Vector2(41, 42.333336)
+[sub_resource type="Gradient" id="Gradient_m6p0l"]
+offsets = PackedFloat32Array(0, 0.42682928, 0.76829267, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 0.35987705, 0.35987705, 1, 1, 0.12804878, 0.12804878, 1, 1, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_c17k3"]
+gradient = SubResource("Gradient_m6p0l")
+
+[sub_resource type="Animation" id="Animation_wcjyp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ky2yc"]
+resource_name = "spin"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.5235987755982988]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x4isf"]
+_data = {
+&"RESET": SubResource("Animation_wcjyp"),
+&"spin": SubResource("Animation_ky2yc")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3ota0"]
 
 [node name="CollectableBook" type="Node2D" unique_id=663007496]
 script = ExtResource("1_c17k3")
+
+[node name="Beams" type="Node2D" parent="." unique_id=2028056969]
+modulate = Color(1, 1, 1, 0.1882353)
+
+[node name="Beam1" type="Polygon2D" parent="Beams" unique_id=1671797766]
+texture = SubResource("GradientTexture1D_c17k3")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam2" type="Polygon2D" parent="Beams" unique_id=659259140]
+rotation = 2.0943952
+texture = SubResource("GradientTexture1D_c17k3")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam6" type="Polygon2D" parent="Beams" unique_id=696788376]
+rotation = 2.6179938
+texture = SubResource("GradientTexture1D_c17k3")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam7" type="Polygon2D" parent="Beams" unique_id=105241775]
+rotation = -3.1415925
+texture = SubResource("GradientTexture1D_c17k3")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam8" type="Polygon2D" parent="Beams" unique_id=2029647676]
+rotation = -2.6179936
+scale = Vector2(0.99999994, 0.99999994)
+texture = SubResource("GradientTexture1D_c17k3")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam9" type="Polygon2D" parent="Beams" unique_id=1743608060]
+rotation = -2.094395
+texture = SubResource("GradientTexture1D_c17k3")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam10" type="Polygon2D" parent="Beams" unique_id=1219334017]
+rotation = -1.5707964
+texture = SubResource("GradientTexture1D_c17k3")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam11" type="Polygon2D" parent="Beams" unique_id=1272567485]
+rotation = -1.0471977
+texture = SubResource("GradientTexture1D_c17k3")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam12" type="Polygon2D" parent="Beams" unique_id=1265766680]
+rotation = -0.5235985
+texture = SubResource("GradientTexture1D_c17k3")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam3" type="Polygon2D" parent="Beams" unique_id=1096052792]
+rotation = 1.5707964
+texture = SubResource("GradientTexture1D_c17k3")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam4" type="Polygon2D" parent="Beams" unique_id=1823726725]
+rotation = 1.0471976
+texture = SubResource("GradientTexture1D_c17k3")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="Beam5" type="Polygon2D" parent="Beams" unique_id=990703650]
+rotation = 0.5235988
+texture = SubResource("GradientTexture1D_c17k3")
+polygon = PackedVector2Array(-21, -113, -1, -1, 17, -116)
+uv = PackedVector2Array(253.36676, -3.701416, -1, -1, 253.98773, 0.6450348)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Beams" unique_id=565620815]
+libraries/ = SubResource("AnimationLibrary_x4isf")
+autoplay = &"spin"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=437693464]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1341530975]
 position = Vector2(0.50000095, 0.4999981)
 scale = Vector2(3, 3)
-shape = SubResource("RectangleShape2D_5xaec")
+shape = SubResource("CircleShape2D_3ota0")
 
 [node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=2055419757]
-texture = ExtResource("1_3ota0")
+texture = ExtResource("2_a60us")
 
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
