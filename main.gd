@@ -35,7 +35,7 @@ func collect_book():
 func add_player():
 	var player = load("res://player/player.tscn")
 	player = player.instantiate()
-	player.position = Vector2(10,10)
+	player.position = Vector2(100,100)
 	player.scale = Vector2(0.5, 0.5)
 	add_child(player)
 

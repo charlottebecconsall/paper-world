@@ -1,3 +1,4 @@
+class_name Player
 extends Area2D
 
 @export var speed = 400
@@ -11,13 +12,13 @@ const LEFT_DIR = 2
 const DOWN_DIR = 3
 const UP_DIR = 4
 
+var burned_tiles = 0
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
 	$AnimatedSprite2D.play()
-	
-	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -72,13 +73,27 @@ func _process(delta: float) -> void:
 	if velocity.length() > 0:
 		velocity = velocity.normalized() * speed * dash	
 		
-	
-	
 	position += velocity * delta
 	position = position.clamp(Vector2.ZERO, screen_size)
-	
-	pass
 
+func burn_a_book(body, body_rid):
+	var tile_coords = body.get_coords_for_body_rid(body_rid)
+	var source_id = body.get_cell_source_id(tile_coords)
+	var atlas_coords = body.get_cell_atlas_coords(tile_coords)
+	print("RID: ", body_rid)
+	print("Tile coordinates: ", tile_coords)
+	print("Source ID: ", source_id)
+	print("Atlas coordinates: ", atlas_coords)
+	if atlas_coords == Vector2i(0,0):
+		body.set_cell(tile_coords, source_id, Vector2i(0, 1))
+	elif atlas_coords == Vector2i(1,0):
+		body.set_cell(tile_coords, source_id, Vector2i(1, 1))
+	elif atlas_coords == Vector2i(2,0):
+		body.set_cell(tile_coords, source_id, Vector2i(2, 1))
+	elif atlas_coords == Vector2i(3,0):
+		body.set_cell(tile_coords, source_id, Vector2i(3, 1))
 
-func _on_area_entered(area: Area2D) -> void:
-	print(area)
+func _on_body_shape_entered(body_rid: RID, body: Node2D, body_shape_index: int, local_shape_index: int) -> void:
+	if body is TileMapLayer:
+		burn_a_book(body, body_rid)
+		burned_tiles += 1
