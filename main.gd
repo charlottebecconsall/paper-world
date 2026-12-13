@@ -18,11 +18,11 @@ func check_position_validity(book_node):
 func set_new_book():
 	var legit_spot = false
 	var book_to_collect : Book = book.instantiate()
+	book_to_collect.scale = Vector2(0.5, 0.5)
+	book_to_collect.book_collected.connect(collect_book, ConnectFlags.CONNECT_DEFERRED)
+	add_child(book_to_collect)
 	while not legit_spot:
 		book_to_collect.position = get_random_position()
-		book_to_collect.scale = Vector2(0.5, 0.5)
-		book_to_collect.book_collected.connect(collect_book)
-		add_child(book_to_collect)
 		legit_spot = check_position_validity(book_to_collect)
 
 func collect_book():
