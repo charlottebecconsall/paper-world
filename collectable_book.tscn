@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://25tiaowsn28k" path="res://collectable_book.gd" id="1_c17k3"]
 [ext_resource type="Texture2D" uid="uid://bpyk1k7dasqn1" path="res://library/book.png" id="2_a60us"]
+[ext_resource type="AudioStream" uid="uid://dyu0ye46vbujy" path="res://library/book.ogg" id="3_c17k3"]
 
 [sub_resource type="Gradient" id="Gradient_m6p0l"]
 offsets = PackedFloat32Array(0, 0.42682928, 0.76829267, 1)
@@ -146,5 +147,8 @@ texture = ExtResource("2_a60us")
 shape = SubResource("CircleShape2D_3ota0")
 target_position = Vector2(0, 0)
 collide_with_areas = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=436145807]
+stream = ExtResource("3_c17k3")
 
 [connection signal="area_shape_entered" from="Area2D" to="." method="_on_area_2d_area_shape_entered"]
