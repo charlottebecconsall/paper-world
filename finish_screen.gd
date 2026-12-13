@@ -80,8 +80,8 @@ func _ready() -> void:
 		
 	var performance_review = performance_review_collected + review_connecter + performance_review_scorched + " " + score + "/10"
 	
-	$CollectedBooks.text = "Books Collected: " + str(books_collected) + " (" + str(collected_level) + "/5)"
-	$ScorchedBooks.text = "Books Scorched: " + str(books_scorched) + " (" + str(scorched_level) + "/5)"
+	$CollectedBooks.text = "Books Collected: " + str(books_collected) + " (" + str(collected_level - 1) + "/4)"
+	$ScorchedBooks.text = "Books Scorched: " + str(books_scorched) + " (" + str(scorched_level - 1) + "/4)"
 	$Score.text = performance_review
 
 
