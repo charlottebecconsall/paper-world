@@ -10,6 +10,13 @@ bg_color = Color(0, 0, 0, 0.4392157)
 script/source = "extends Button
 
 func _pressed() -> void:
+	
+	var sfx = AudioStreamPlayer.new()
+	sfx.stream = preload(\"res://library/flame.ogg\")
+	sfx.finished.connect(sfx.queue_free)
+	get_tree().root.add_child(sfx)
+	sfx.play()
+	
 	disabled = true
 	$AnimatedSprite2D.show()
 	$AnimatedSprite2D.play()
