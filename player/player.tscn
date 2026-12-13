@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bncure6kydhrc"]
 
 [ext_resource type="Texture2D" uid="uid://njvt8828e5gb" path="res://player/Spritesheet.png" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://lgurlkl3ivnr" path="res://player/player.gd" id="1_rkbax"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rkbax"]
 atlas = ExtResource("1_oul6g")
@@ -66,9 +67,17 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_sqr2c"]
+radius = 20.0
+
 [node name="Player" type="Area2D" unique_id=449655277]
+script = ExtResource("1_rkbax")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1844102921]
 sprite_frames = SubResource("SpriteFrames_78n34")
 animation = &"flaminghotsizzle"
-frame_progress = 0.5328177
+frame_progress = 0.33975017
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=703294105]
+position = Vector2(2, 10)
+shape = SubResource("CircleShape2D_sqr2c")
