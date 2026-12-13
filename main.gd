@@ -5,13 +5,13 @@ extends Node2D
 @export var book : PackedScene
 
 func get_random_position():
-	var position : Vector2
+	var rand_position : Vector2
 	var screen_size = get_viewport_rect().size
-	position = Vector2(randf_range(0, screen_size.x), randf_range(0, screen_size.y))
-	return position
+	rand_position = Vector2(randf_range(0, screen_size.x), randf_range(0, screen_size.y))
+	return rand_position
 
-func check_position_validity(book):
-	var shape_cast_node:ShapeCast2D = book.get_node("Area2D/ShapeCast2D")
+func check_position_validity(book_node):
+	var shape_cast_node:ShapeCast2D = book_node.get_node("Area2D/ShapeCast2D")
 	shape_cast_node.force_shapecast_update()
 	return not shape_cast_node.is_colliding()
 
@@ -32,6 +32,14 @@ func collect_book():
 	else:
 		get_tree().change_scene_to_packed(load("res://finish_screen.tscn"))
 
+func add_player():
+	var player = load("res://player/player.tscn")
+	player = player.instantiate()
+	player.position = Vector2(10,10)
+	player.scale = Vector2(0.5, 0.5)
+	add_child(player)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	set_new_book()
+	add_player()

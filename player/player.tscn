@@ -85,3 +85,5 @@ shape = SubResource("CircleShape2D_sqr2c")
 [node name="Timer" type="Timer" parent="." unique_id=2087117171]
 wait_time = 0.3
 one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
