@@ -76,7 +76,7 @@ script = ExtResource("1_rkbax")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1844102921]
 sprite_frames = SubResource("SpriteFrames_78n34")
 animation = &"flaminghotsizzle"
-frame_progress = 0.93412405
+frame_progress = 0.06368269
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=703294105]
 position = Vector2(2, 10)
