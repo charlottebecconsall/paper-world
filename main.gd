@@ -11,22 +11,19 @@ func get_random_position():
 	return position
 
 func check_position_validity(book):
-	var query = PhysicsShapeQueryParameters2D.new()
-	var book_collision_shape = book.get_node("Area2D/CollisionShape2D")
-	query.shape = book_collision_shape.shape
-	query.transform = book_collision_shape.global_transform
-	query.collision_mask = 1
-	var result = get_world_2d().direct_space_state.intersect_shape(query)
-	return result
+	var shape_cast_node:ShapeCast2D = book.get_node("Area2D/ShapeCast2D")
+	shape_cast_node.force_shapecast_update()
+	return not shape_cast_node.is_colliding()
 
 func set_new_book():
 	var legit_spot = false
 	var book_to_collect : Book = book.instantiate()
-	book_to_collect.position = get_random_position()
-	book_to_collect.scale = Vector2(0.5, 0.5)
-	book_to_collect.book_collected.connect(collect_book)
-	legit_spot = check_position_validity(book_to_collect)
-	add_child(book_to_collect)
+	while not legit_spot:
+		book_to_collect.position = get_random_position()
+		book_to_collect.scale = Vector2(0.5, 0.5)
+		book_to_collect.book_collected.connect(collect_book)
+		add_child(book_to_collect)
+		legit_spot = check_position_validity(book_to_collect)
 
 func collect_book():
 	collected_book_count += 1
