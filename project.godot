@@ -13,7 +13,7 @@ config_version=5
 config/name="PaperWorld"
 run/main_scene="uid://bqy5o1475rol5"
 config/features=PackedStringArray("4.7")
-config/icon="res://icon.svg"
+config/icon="uid://cop8ar3fk0sqe"
 
 [display]
 

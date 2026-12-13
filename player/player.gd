@@ -16,11 +16,12 @@ const LEFT_DIR = 2
 const DOWN_DIR = 3
 const UP_DIR = 4
 
-var burned_tiles = 0
+static var burned_tiles = 0
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	burned_tiles = 0
 	screen_size = get_viewport_rect().size
 	$AnimatedSprite2D.play()
 

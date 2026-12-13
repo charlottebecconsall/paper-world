@@ -1,7 +1,7 @@
-extends Node2D
+class_name Main extends Node2D
 
 @export var target_book_count = 10
-@export var collected_book_count = 0
+static var collected_book_count = 0
 @export var book : PackedScene
 
 func get_random_position():
@@ -42,6 +42,7 @@ func add_player():
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	collected_book_count = 0
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	set_new_book()

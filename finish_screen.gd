@@ -15,8 +15,8 @@ var collected_level
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var books_collected = 0 #yeah put here
-	var books_scorched = 0 #yeah put here
+	var books_collected = Main.collected_book_count
+	var books_scorched = Player.burned_tiles
 	
 	var performance_review_scorched = ""
 	var performance_review_collected = ""

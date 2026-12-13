@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bqy5o1475rol5"]
 
 [ext_resource type="Texture2D" uid="uid://bontwxgnyl5tb" path="res://menu/title.png" id="1_su865"]
+[ext_resource type="Texture2D" uid="uid://mnumyl8ey4gs" path="res://library/flame.png" id="2_7480j"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sqr2c"]
 bg_color = Color(0, 0, 0, 0.4392157)
@@ -9,8 +10,83 @@ bg_color = Color(0, 0, 0, 0.4392157)
 script/source = "extends Button
 
 func _pressed() -> void:
+	disabled = true
+	$AnimatedSprite2D.show()
+	$AnimatedSprite2D.play()
+	await $AnimatedSprite2D.animation_finished
 	get_tree().change_scene_to_file(\"res://main.tscn\")
 "
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fbmm"]
+atlas = ExtResource("2_7480j")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5tl6w"]
+atlas = ExtResource("2_7480j")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_280n8"]
+atlas = ExtResource("2_7480j")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_htdw5"]
+atlas = ExtResource("2_7480j")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1g50"]
+atlas = ExtResource("2_7480j")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rivbx"]
+atlas = ExtResource("2_7480j")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6swf"]
+atlas = ExtResource("2_7480j")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0604d"]
+atlas = ExtResource("2_7480j")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mod2"]
+atlas = ExtResource("2_7480j")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8010q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0fbmm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5tl6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_280n8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_htdw5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1g50")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rivbx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6swf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0604d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mod2")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 24.0
+}]
 
 [node name="Menu" type="Control" unique_id=443830167]
 layout_mode = 3
@@ -49,3 +125,10 @@ offset_bottom = 343.0
 theme_override_font_sizes/font_size = 44
 text = "Start"
 script = SubResource("GDScript_jf71t")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Button" unique_id=718106123]
+visible = false
+z_index = 1
+position = Vector2(85, 41)
+scale = Vector2(4.4375, 4.4375)
+sprite_frames = SubResource("SpriteFrames_8010q")
